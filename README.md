@@ -4,7 +4,7 @@ The [Agentic Workflow Architecture](https://github.com/yannickhuchard/agentic-wo
 
 | Folder | For | What |
 |---|---|---|
-| [`claude/`](claude) | Claude Code, Claude Cowork, claude.ai | The plugin `awa`: the hosted AWA MCP server (8 read-only tools), the AWA skill and four commands |
+| [`claude/`](claude) | Claude Code, Claude Cowork, claude.ai | The plugin `awa-workflows`: the hosted AWA MCP server (8 read-only tools), the AWA skill and four commands |
 
 Install it in Claude Code:
 
