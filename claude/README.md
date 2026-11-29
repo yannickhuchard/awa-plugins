@@ -14,7 +14,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add yannickhuchard/awa-plugins
-/plugin install awa-workflows@awa-plugins
+/plugin install awa-workflows@agentic-workflow-architecture-plugins
 ```
 
 Then run `/awa-workflows:example`, or ask, for example, "Validate refund-request.awa.json and simulate it". On claude.ai or Claude Desktop without the plugin, add a custom connector with the address `https://agentic-workflow-architecture.web.app/mcp`. No account, sign-in or key is needed.

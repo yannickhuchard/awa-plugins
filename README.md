@@ -10,7 +10,7 @@ Install it in Claude Code:
 
 ```
 /plugin marketplace add yannickhuchard/awa-plugins
-/plugin install awa-workflows@awa-plugins
+/plugin install awa-workflows@agentic-workflow-architecture-plugins
 ```
 
 The plugin connects to the hosted server `https://agentic-workflow-architecture.web.app/mcp`. Everything it runs is a simulation, and nothing is stored: [`claude/README.md`](claude/README.md) says what is sent and what is recorded, and the [privacy notice](https://agentic-workflow-architecture.web.app/privacy) gives the details.
