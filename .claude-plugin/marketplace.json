@@ -9,9 +9,9 @@
   },
   "plugins": [
     {
-      "name": "awa-workflows",
+      "name": "agentic-workflow-architecture",
       "source": "./claude",
-      "description": "Validate, show and simulate AWA workflows and customer journeys with the hosted AWA MCP server, the AWA skill and the /awa-workflows:validate, /awa-workflows:show, /awa-workflows:simulate and /awa-workflows:example commands.",
+      "description": "Validate, show and simulate AWA workflows and customer journeys with the hosted AWA MCP server, the AWA skill and the /agentic-workflow-architecture:validate, /agentic-workflow-architecture:show, /agentic-workflow-architecture:simulate and /agentic-workflow-architecture:example commands.",
       "version": "0.1.0",
       "category": "development",
       "homepage": "https://github.com/yannickhuchard/agentic-workflow-architecture"

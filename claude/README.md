@@ -6,7 +6,7 @@ It works in Claude Code, Claude Cowork and claude.ai. It contains:
 
 - the remote MCP server `https://agentic-workflow-architecture.web.app/mcp`, with 8 read-only tools: `validate_document`, `show_workflow`, `simulate_workflow`, `show_journeys`, `simulate_journey`, `load_claims_example`, `show_dashboard` and `make_dossier`;
 - the `agentic-workflow-architecture` skill, which teaches Claude the document model, the rules that keep documents valid and how to use the tools;
-- four commands: `/awa-workflows:validate <file>`, `/awa-workflows:show <workflow>`, `/awa-workflows:simulate <workflow> [outputs]` and `/awa-workflows:example`.
+- four commands: `/agentic-workflow-architecture:validate <file>`, `/agentic-workflow-architecture:show <workflow>`, `/agentic-workflow-architecture:simulate <workflow> [outputs]` and `/agentic-workflow-architecture:example`.
 
 ## Install
 
@@ -14,10 +14,10 @@ In Claude Code:
 
 ```
 /plugin marketplace add yannickhuchard/awa-plugins
-/plugin install awa-workflows@agentic-workflow-architecture-plugins
+/plugin install agentic-workflow-architecture@agentic-workflow-architecture-plugins
 ```
 
-Then run `/awa-workflows:example`, or ask, for example, "Validate refund-request.awa.json and simulate it". On claude.ai or Claude Desktop without the plugin, add a custom connector with the address `https://agentic-workflow-architecture.web.app/mcp`. No account, sign-in or key is needed.
+Then run `/agentic-workflow-architecture:example`, or ask, for example, "Validate refund-request.awa.json and simulate it". On claude.ai or Claude Desktop without the plugin, add a custom connector with the address `https://agentic-workflow-architecture.web.app/mcp`. No account, sign-in or key is needed.
 
 ## What the plugin connects to, and what it sends
 
