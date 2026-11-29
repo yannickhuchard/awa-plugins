@@ -1,0 +1,20 @@
+{
+  "name": "awa",
+  "owner": {
+    "name": "Yannick Huchard",
+    "url": "https://github.com/yannickhuchard"
+  },
+  "metadata": {
+    "description": "Agentic Workflow Architecture (AWA): validate, show and simulate workflows and customer journeys from Claude Code, Claude Cowork and claude.ai."
+  },
+  "plugins": [
+    {
+      "name": "awa",
+      "source": "./claude",
+      "description": "Validate, show and simulate AWA workflows and customer journeys with the hosted AWA MCP server, the AWA skill and the /awa:validate, /awa:show, /awa:simulate and /awa:example commands.",
+      "version": "0.1.0",
+      "category": "development",
+      "homepage": "https://github.com/yannickhuchard/agentic-workflow-architecture"
+    }
+  ]
+}

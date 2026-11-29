@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "awa": {
+      "type": "http",
+      "url": "https://agentic-workflow-architecture.web.app/mcp"
+    }
+  }
+}
