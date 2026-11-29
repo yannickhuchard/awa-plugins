@@ -1,8 +1,8 @@
 {
-  "name": "awa",
+  "name": "awa-workflows",
   "displayName": "AWA Workflows & Journeys",
   "version": "0.1.0",
-  "description": "Validate, view and simulate Agentic Workflow Architecture (AWA) workflows and customer journeys: the hosted AWA MCP server with its 8 read-only tools, the AWA skill, and the /awa:validate, /awa:show, /awa:simulate and /awa:example commands. Simulation only: no tool, model or production system is called, and nothing is stored.",
+  "description": "Validate, view and simulate Agentic Workflow Architecture (AWA) workflows and customer journeys: the hosted AWA MCP server with its 8 read-only tools, the AWA skill, and the /awa-workflows:validate, /awa-workflows:show, /awa-workflows:simulate and /awa-workflows:example commands. Simulation only: no tool, model or production system is called, and nothing is stored.",
   "author": {
     "name": "Yannick Huchard",
     "url": "https://github.com/yannickhuchard"
