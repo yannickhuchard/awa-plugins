@@ -1,6 +1,6 @@
 ---
 name: agentic-workflow-architecture
-description: Writes, validates, shows and simulates Agentic Workflow Architecture (AWA) documents, the .awa.json workflows in which AI agents, people, robots and applications work together and the .journey.json customer journeys, with the tools of the hosted AWA MCP server. Use when a user writes or edits an AWA workflow or journey, checks one, wants to see it as a graph, runs it in simulation, plays business events through journeys, reads measures on a dashboard, makes the dossier of a journey, or asks what AWA is; also when adding outcome contracts, verification, decision tables, business events and waits, guardrails or sub-workflows to a workflow.
+description: Writes, validates, shows and simulates Agentic Workflow Architecture (AWA) documents, the .awa.json workflows in which AI agents, people, robots and applications work together and the .journey.json customer journeys, with the tools of the hosted AWA MCP server. Use when a user writes or edits an AWA workflow or journey, checks one, wants to see it as a graph, runs it in simulation, plays business events through journeys, reads measures on a dashboard, wants a journey told as a film or drawn on one page, makes the dossier of a journey, or asks what AWA is; also when adding outcome contracts, verification, decision tables, business events and waits, guardrails or sub-workflows to a workflow.
 license: Apache-2.0
 metadata:
   version: "2.0.0"
@@ -33,6 +33,8 @@ The `awa` MCP server of this plugin works entirely in simulation: nothing a docu
 | `simulate_journey` | Play business events through journeys and their workflows | `journeys`, `workflows`, `events`, `simulated_outputs` |
 | `load_claims_example` | Open the bundled fictional example (three journeys, five workflows); `document` returns one of its documents as JSON | `document` |
 | `show_dashboard` | Show the measures of journeys and workflows (specification section 21) | `portfolio`, or documents and `events`, or `use_claims_example` |
+| `show_film` | Tell a journey as a short film in the conversation: one customer moment by moment, the work behind the moments that matter, every customer, the measures, what to change first. An interactive view, not a video file | `portfolio`, or `journeys`, `workflows`, `events`, or `use_claims_example`; `customer`, `journey` |
+| `show_map` | Show a journey on one page, like a whiteboard: stages side by side, who does what in each, milestones, ways out. Write the map yourself, in the user's language, or have it drafted from the documents | `map`, or `journeys` with `workflows`, or `portfolio`, or `use_claims_example`; `journey` |
 | `make_dossier` | Make the dossier of a journey record as one HTML document | `portfolio` or `use_claims_example`, `edition`, `customer` |
 
 When the user has no document yet, call `load_claims_example`. To start from one of its documents, call it again with `document`, for example `claims-settlement.workflow`, and read the document from the structured content.
@@ -51,6 +53,8 @@ When the user has no document yet, call `load_claims_example`. To start from one
 | Route by rules or by judgement | A decision node with `decision_table`, `decision_engine` or `decision_model` | `references/document-model.md` |
 | Wait for the outside world | A `message` or `signal` event with `correlation_key`, `timeout`, `timeout_edge_id` | `references/document-model.md` |
 | Measure, or hand over a report | `show_dashboard`, `make_dossier` | |
+| Present a journey: a video, a demo, a story | `show_film` | |
+| Sum a journey up on one page | `show_map`; to shorten or translate a drafted map, edit `structuredContent.map` and pass it back as `map` | |
 | Find a worked example | | `references/examples.md` |
 
 ## The core loop
