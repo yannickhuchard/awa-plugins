@@ -6,7 +6,7 @@ It works in Claude Code, Claude Cowork and claude.ai. It contains:
 
 - the remote MCP server `https://agentic-workflow-architecture.web.app/mcp`, with 10 read-only tools: `validate_document`, `show_workflow`, `simulate_workflow`, `show_journeys`, `simulate_journey`, `load_claims_example`, `show_dashboard`, `show_film`, `show_map` and `make_dossier`;
 - the `agentic-workflow-architecture` skill, which teaches Claude the document model, the rules that keep documents valid and how to use the tools;
-- four commands: `/agentic-workflow-architecture:validate <file>`, `/agentic-workflow-architecture:show <workflow>`, `/agentic-workflow-architecture:simulate <workflow> [outputs]` and `/agentic-workflow-architecture:example`.
+- five commands: `/agentic-workflow-architecture:validate <file>`, `/agentic-workflow-architecture:show <workflow>`, `/agentic-workflow-architecture:simulate <workflow> [outputs]`, `/agentic-workflow-architecture:example` and `/agentic-workflow-architecture:film [record] [customer]`, which plays a journey as a film and explains how to record it as an MP4 on your computer with the AWA repository's recorder.
 
 ## Install
 

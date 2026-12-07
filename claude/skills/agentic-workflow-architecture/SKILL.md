@@ -30,12 +30,14 @@ The `awa` MCP server of this plugin works entirely in simulation: nothing a docu
 | `show_workflow` | Draw a workflow as a graph, with actors, decisions, events and the data it reads and writes | `workflow` |
 | `simulate_workflow` | Run a workflow once and replay it: path, decisions, waits, failures, cost if rates are given | `workflow`, `input`, `simulated_outputs`, `events`, `let_waits_time_out` |
 | `show_journeys` | Show journeys in the journey view, from a record or by simulating events | `portfolio`, or `journeys`, `workflows`, `events` |
-| `simulate_journey` | Play business events through journeys and their workflows | `journeys`, `workflows`, `events`, `simulated_outputs` |
+| `simulate_journey` | Play business events through journeys and their workflows; with `return_record`, also return the journey record (a portfolio export) for `show_film`, `show_dashboard` or `make_dossier` | `journeys`, `workflows`, `events`, `simulated_outputs`, `return_record` |
 | `load_claims_example` | Open the bundled fictional example (three journeys, five workflows); `document` returns one of its documents as JSON | `document` |
 | `show_dashboard` | Show the measures of journeys and workflows (specification section 21) | `portfolio`, or documents and `events`, or `use_claims_example` |
-| `show_film` | Tell a journey as a short film in the conversation: one customer moment by moment, the work behind the moments that matter, every customer, the measures, what to change first. An interactive view, not a video file | `portfolio`, or `journeys`, `workflows`, `events`, or `use_claims_example`; `customer`, `journey` |
+| `show_film` | Tell a journey as a short film in the conversation: one customer moment by moment, the work behind the moments that matter, every customer, the measures, what to change first. An interactive view, not a video file | `portfolio`, or `journeys`, `workflows`, `events`, or `use_claims_example`; `customer`, `journey`, `seconds` |
 | `show_map` | Show a journey on one page, like a whiteboard: stages side by side, who does what in each, milestones, ways out. Write the map yourself, in the user's language, or have it drafted from the documents | `map`, or `journeys` with `workflows`, or `portfolio`, or `use_claims_example`; `journey` |
 | `make_dossier` | Make the dossier of a journey record as one HTML document | `portfolio` or `use_claims_example`, `edition`, `customer` |
+
+Every tool except `validate_document` takes `lang`, the language of the views and the dossier: `en` (the default), `fr`, `de` or `lb`. Pass the user's language when it is one of these.
 
 When the user has no document yet, call `load_claims_example`. To start from one of its documents, call it again with `document`, for example `claims-settlement.workflow`, and read the document from the structured content.
 
@@ -53,7 +55,7 @@ When the user has no document yet, call `load_claims_example`. To start from one
 | Route by rules or by judgement | A decision node with `decision_table`, `decision_engine` or `decision_model` | `references/document-model.md` |
 | Wait for the outside world | A `message` or `signal` event with `correlation_key`, `timeout`, `timeout_edge_id` | `references/document-model.md` |
 | Measure, or hand over a report | `show_dashboard`, `make_dossier` | |
-| Present a journey: a video, a demo, a story | `show_film` | |
+| Present a journey: a video, a demo, a story | `show_film`; for an MP4 file, the `film` command explains how | |
 | Sum a journey up on one page | `show_map`; to shorten or translate a drafted map, edit `structuredContent.map` and pass it back as `map` | |
 | Find a worked example | | `references/examples.md` |
 
