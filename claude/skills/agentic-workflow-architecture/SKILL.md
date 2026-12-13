@@ -102,12 +102,13 @@ Validation has two stages, schema then integrity (specification 4.3), and an eng
 
 ## Pitfalls
 
-- **`NO_ROUTE` in simulation.** Simulated activities return no business data unless `simulated_outputs` scripts them by activity name (`output`, `error` with `code`, or `attempts`, one entry per execution). Script every value a condition or a decision reads.
+- **`NO_ROUTE` in simulation.** Simulated activities return no business data unless `simulated_outputs` scripts them by activity name (`output`, `error` with `code`, or `attempts`, the retries of one execution, not the rounds of a loop). Script every value a condition or a decision reads.
 - **A run that stops at `waiting_event`.** Give the awaited business event in `events`, with the correlation value in its data, or set `let_waits_time_out` to follow the timeout edge.
 - **A correlated wait that never matches.** The `correlation_key` path must hold a value in the run's data when the wait begins, and the event's data must carry the same value.
 - **A rejected outcome.** `CONTRACT_VIOLATION` and `VERIFICATION_FAILED` are not retried by `retry`: attempts after a rejection belong to the contract's `budgets.max_attempts` (default 3), and only `ai_agent` activities are re-executed.
 - **Verification fails closed.** A `schema_only` criterion without an `expression` fails; nothing passes by default.
 - **A journey that never starts.** No trigger with `starts_journey: true`, or the event data lacks the subject key.
+- **A journey that loops.** Journey data accumulates, so a loop of stages ends only if the workflow that redoes the work resets the facts that send the journey back. Otherwise the host stalls the journey where it is (`journey.stalled` with `reason_code` `loop` and the `stages` it went round), and `simulate_journey` names it in `bounds_reached` with the record so far. One business event starts at most 100 runs, and a parallel split past a run's token bound fails with `TOKEN_LIMIT_EXCEEDED` (specification 19.11 and 13.1).
 - **A join that waits forever** after an exclusive choice fails with `JOIN_DEADLOCK`. Use `join: all` only after a parallel split.
 
 ## Reference files
