@@ -59,6 +59,7 @@ When the user has no document yet, call `load_claims_example`. To start from one
 | Present a journey: a video, a demo, a story | `show_film`; for an MP4 file, the `film` command explains how | |
 | Illustrate a journey with pictures | `plan_illustrations`, then draw each prompt with your own image model if you have one, only when the user asks; see "Illustrating a journey" | |
 | Sum a journey up on one page | `show_map`; to shorten or translate a drafted map, edit `structuredContent.map` and pass it back as `map` | |
+| Hand over documents as files (a folder, a zip) | Put `index.html` beside them: a double click shows each journey's map and its workflows, and prints as PDF | `references/handover.md` |
 | Find a worked example | | `references/examples.md` |
 
 ## The core loop
@@ -118,6 +119,7 @@ Read the one the task needs; each is self-contained.
 - `references/document-model.md`: every field of workflow and journey documents that matters, from the JSON Schemas: roles, activities, edges, events, decisions, contexts, service levels, tools, contracts, guardrails, journeys.
 - `references/trust-and-compliance.md`: outcome contracts, verification, guardrails, evidence, the EU AI Act mapping, replay and evaluation.
 - `references/examples.md`: the examples of the AWA repository and what each one shows.
+- `references/handover.md`: the `index.html` to put beside documents handed over as files, so that a double click shows them.
 
 To run workflows for real, with models, tools and people, use the AWA SDKs from the repository; its README gives the steps.
 
