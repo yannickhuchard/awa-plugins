@@ -26,26 +26,38 @@ The `awa` MCP server of this plugin works entirely in simulation: nothing a docu
 
 | Tool | Use it to | Main arguments |
 |---|---|---|
+| `get_started` | Start here: the steps toward the user's goal, each with its tool, a starter workflow and journey that pass validation, fresh UUIDs, the rules of the format, the page for files handed over | `goal`: `model`, `check`, `simulate`, `measure`, `present`, `hand_over` or `explore`; `lang` |
 | `validate_document` | Check a workflow or a journey: schema, then integrity | `document`; for a journey, its `workflows` |
 | `show_workflow` | Draw a workflow as a graph, with actors, decisions, events and the data it reads and writes | `workflow` |
 | `simulate_workflow` | Run a workflow once and replay it: path, decisions, waits, failures, cost if rates are given | `workflow`, `input`, `simulated_outputs`, `events`, `let_waits_time_out` |
 | `show_journeys` | Show journeys in the journey view, from a record or by simulating events | `portfolio`, or `journeys`, `workflows`, `events` |
-| `simulate_journey` | Play business events through journeys and their workflows; with `return_record`, also return the journey record (a portfolio export) for `show_film`, `show_dashboard` or `make_dossier` | `journeys`, `workflows`, `events`, `simulated_outputs`, `return_record` |
+| `simulate_journey` | Play business events through journeys and their workflows. The answer names each failed run with its reason, the waits that ran out and the top recommendations | `journeys`, `workflows`, `events`, `simulated_outputs`, `simulated_outputs_by_subject`, `then_wait`, `pricing` |
 | `load_claims_example` | Open the bundled fictional example (three journeys, five workflows); `document` returns one of its documents as JSON | `document` |
 | `show_dashboard` | Show the measures of journeys and workflows (specification section 21) | `portfolio`, or documents and `events`, or `use_claims_example` |
 | `show_film` | Tell a journey as a short film in the conversation: one customer moment by moment, the work behind the moments that matter, every customer, the measures, what to change first. An interactive view, not a video file | `portfolio`, or `journeys`, `workflows`, `events`, or `use_claims_example`; `customer`, `journey`, `seconds` |
 | `show_map` | Show a journey on one page, like a whiteboard: stages side by side, who does what in each, milestones, ways out. Write the map yourself, in the user's language, or have it drafted from the documents | `map`, or `journeys` with `workflows`, or `portfolio`, or `use_claims_example`; `journey` |
-| `make_dossier` | Make the dossier of a journey record as one HTML document | `portfolio` or `use_claims_example`, `edition`, `customer` |
+| `make_dossier` | Make the dossier of a journey as one HTML document; its outline comes in the answer | `portfolio`, or `journeys`, `workflows`, `events`, or `use_claims_example`; `journey`, `edition`, `customer` |
 | `plan_illustrations` | Plan the pictures of a journey for its film and its dossier: a fictional persona, one per stage, one per moment of truth, each with a caption and an English prompt. It draws nothing | `journey`, or `portfolio` with `journey_name`, or `use_claims_example`; `persona`, `max` |
 
 Every tool except `validate_document` takes `lang`, the language of the views and the dossier: `en` (the default), `fr`, `de` or `lb`. Pass the user's language when it is one of these.
 
-When the user has no document yet, call `load_claims_example`. To start from one of its documents, call it again with `document`, for example `claims-settlement.workflow`, and read the document from the structured content.
+When the user has no document yet, or asks what to do, call `get_started` with their goal and follow its steps; every answer after that ends with the next ones. To model their own journey:
+
+1. Ask two or three questions.
+2. `show_map` with a map you write.
+3. Write the documents from its templates, with its ids.
+4. `validate_document`.
+5. `show_workflow`.
+6. `simulate_journey` with a few fictional subjects, one with a case of its own in `simulated_outputs_by_subject`.
+7. `show_dashboard`.
+
+The commands `/agentic-workflow-architecture:start`, `/agentic-workflow-architecture:present` and `/agentic-workflow-architecture:handover` follow the same steps. To see what AWA does, call `load_claims_example`. With `document`, for example `claims-settlement.workflow`, it returns that document alone.
 
 ## Decide what to do
 
 | The user wants to | Do this | Read |
 |---|---|---|
+| Model their own journey from a description | `get_started` with goal `model`, then its steps | |
 | Write a new workflow | Start from `assets/refund-request.awa.json`, replace names, ids and logic, then `validate_document` | "Rules that keep documents valid", `references/document-model.md` |
 | Write a journey | Start from `assets/refund-request.journey.json`, point its stages at the workflows, validate it with them | `references/document-model.md` |
 | Check a document | `validate_document`; give a journey's workflows as `workflows` | "Rules that keep documents valid" |
