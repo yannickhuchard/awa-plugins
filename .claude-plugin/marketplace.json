@@ -12,7 +12,7 @@
       "name": "agentic-workflow-architecture",
       "source": "./claude",
       "description": "Validate, show and simulate AWA workflows and customer journeys with the hosted AWA MCP server, the AWA skill and the /agentic-workflow-architecture:start, /agentic-workflow-architecture:validate, /agentic-workflow-architecture:show, /agentic-workflow-architecture:simulate, /agentic-workflow-architecture:example, /agentic-workflow-architecture:present, /agentic-workflow-architecture:film and /agentic-workflow-architecture:handover commands.",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "category": "development",
       "homepage": "https://github.com/yannickhuchard/agentic-workflow-architecture"
     }
