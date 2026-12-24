@@ -4,9 +4,9 @@
 
 It works in Claude Code, Claude Cowork and claude.ai. It contains:
 
-- the remote MCP server `https://agentic-workflow-architecture.web.app/mcp`, with 12 read-only tools: `get_started` (where to start: the steps toward a goal, starter documents and fresh ids), `validate_document`, `show_workflow`, `simulate_workflow`, `show_journeys`, `simulate_journey`, `load_claims_example`, `show_dashboard`, `show_film`, `show_map`, `make_dossier` and `plan_illustrations`;
+- the remote MCP server `https://agentic-workflow-architecture.web.app/mcp`, with 12 read-only tools: `get_started` (where to start: the steps toward a goal, starter documents and fresh ids, what is left and when it is finished), `validate_document`, `show_workflow`, `simulate_workflow`, `show_journeys`, `simulate_journey`, `load_claims_example`, `show_dashboard`, `show_film`, `show_map`, `make_dossier` and `plan_illustrations`;
 - the `agentic-workflow-architecture` skill, which teaches Claude the document model, the rules that keep documents valid and how to use the tools;
-- eight commands: `/agentic-workflow-architecture:start [description]` models a journey of yours step by step, `/agentic-workflow-architecture:present [audience]` summarises and promotes it, `/agentic-workflow-architecture:handover` writes its files with an `index.html`, `/agentic-workflow-architecture:validate <file>`, `/agentic-workflow-architecture:show <workflow>`, `/agentic-workflow-architecture:simulate <workflow> [outputs]`, `/agentic-workflow-architecture:example` and `/agentic-workflow-architecture:film [record] [customer]`, which plays a journey as a film and explains how to record it as an MP4 on your computer with the AWA repository's recorder.
+- nine commands: `/agentic-workflow-architecture:start [description]` models a journey of yours step by step, `/agentic-workflow-architecture:present [audience]` summarises and promotes it, `/agentic-workflow-architecture:handover` writes its files with an `index.html`, `/agentic-workflow-architecture:next` says what is left to do and when the journey is finished, `/agentic-workflow-architecture:validate <file>`, `/agentic-workflow-architecture:show <workflow>`, `/agentic-workflow-architecture:simulate <workflow> [outputs]`, `/agentic-workflow-architecture:example` and `/agentic-workflow-architecture:film [record] [customer]`, which plays a journey as a film and explains how to record it as an MP4 on your computer with the AWA repository's recorder.
 
 ## Install
 
@@ -17,7 +17,7 @@ In Claude Code:
 /plugin install agentic-workflow-architecture@agentic-workflow-architecture-plugins
 ```
 
-Then run `/agentic-workflow-architecture:start` to model a journey of yours, `/agentic-workflow-architecture:example` to see the bundled example, or ask, for example, "Validate refund-request.awa.json and simulate it". On claude.ai or Claude Desktop without the plugin, add a custom connector with the address `https://agentic-workflow-architecture.web.app/mcp`. No account, sign-in or key is needed.
+Then run `/agentic-workflow-architecture:start` to model a journey of yours, `/agentic-workflow-architecture:example` to see the bundled example, or ask, for example, "Validate refund-request.awa.json and simulate it". On claude.ai or Claude Desktop without the plugin, add a custom connector with the address `https://agentic-workflow-architecture.web.app/mcp`. No account, sign-in or key is needed. If Claude does not know `get_started`, or lists fewer than 12 tools, the connector keeps the list it read when it was added: remove it and add it again with the same address, then open a new conversation.
 
 ## What the plugin connects to, and what it sends
 

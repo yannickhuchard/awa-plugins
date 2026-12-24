@@ -26,7 +26,7 @@ The `awa` MCP server of this plugin works entirely in simulation: nothing a docu
 
 | Tool | Use it to | Main arguments |
 |---|---|---|
-| `get_started` | Start here: the steps toward the user's goal, each with its tool, a starter workflow and journey that pass validation, fresh UUIDs, the rules of the format, the page for files handed over | `goal`: `model`, `check`, `simulate`, `measure`, `present`, `hand_over` or `explore`; `lang` |
+| `get_started` | Start here: the steps toward the user's goal, each with its tool, a starter workflow and journey that pass validation, fresh UUIDs, the rules of the format, the page for files handed over. Goal `improve` gives the JSON for contracts, guardrails, deadlines, mood, costs and the company's colours; goal `next` with `done` says what is left and when the journey is finished | `goal`: `model`, `check`, `simulate`, `measure`, `present`, `hand_over`, `explore`, `improve` or `next`; `done`; `lang` |
 | `validate_document` | Check a workflow or a journey: schema, then integrity | `document`; for a journey, its `workflows` |
 | `show_workflow` | Draw a workflow as a graph, with actors, decisions, events and the data it reads and writes | `workflow` |
 | `simulate_workflow` | Run a workflow once and replay it: path, decisions, waits, failures, cost if rates are given | `workflow`, `input`, `simulated_outputs`, `events`, `let_waits_time_out` |
@@ -48,16 +48,19 @@ When the user has no document yet, or asks what to do, call `get_started` with t
 3. Write the documents from its templates, with its ids.
 4. `validate_document`.
 5. `show_workflow`.
-6. `simulate_journey` with a few fictional subjects, one with a case of its own in `simulated_outputs_by_subject`.
+6. `simulate_journey` with a few fictional subjects, one with a case of its own in `simulated_outputs_by_subject`. Give a `duration` to all work that takes time: without one its stage measures 0, and the answer says so.
 7. `show_dashboard`.
+8. Present it, make it safer and costed (goal `improve`), or hand the files over.
+9. When the user says to continue, or asks what else there is, `get_started` with goal `next`. When it says the journey is finished, say so and stop.
 
-The commands `/agentic-workflow-architecture:start`, `/agentic-workflow-architecture:present` and `/agentic-workflow-architecture:handover` follow the same steps. To see what AWA does, call `load_claims_example`. With `document`, for example `claims-settlement.workflow`, it returns that document alone.
+The commands `/agentic-workflow-architecture:start`, `/agentic-workflow-architecture:present`, `/agentic-workflow-architecture:handover` and `/agentic-workflow-architecture:next` follow the same steps. To see what AWA does, call `load_claims_example`. With `document`, for example `claims-settlement.workflow`, it returns that document alone.
 
 ## Decide what to do
 
 | The user wants to | Do this | Read |
 |---|---|---|
 | Model their own journey from a description | `get_started` with goal `model`, then its steps | |
+| Know what else they can do, or whether they are done | `get_started` with goal `next` and `done` | |
 | Write a new workflow | Start from `assets/refund-request.awa.json`, replace names, ids and logic, then `validate_document` | "Rules that keep documents valid", `references/document-model.md` |
 | Write a journey | Start from `assets/refund-request.journey.json`, point its stages at the workflows, validate it with them | `references/document-model.md` |
 | Check a document | `validate_document`; give a journey's workflows as `workflows` | "Rules that keep documents valid" |
@@ -123,6 +126,14 @@ Validation has two stages, schema then integrity (specification 4.3), and an eng
 - **A journey that never starts.** No trigger with `starts_journey: true`, or the event data lacks the subject key.
 - **A journey that loops.** Journey data accumulates, so a loop of stages ends only if the workflow that redoes the work resets the facts that send the journey back. Otherwise the host stalls the journey where it is (`journey.stalled` with `reason_code` `loop` and the `stages` it went round), and `simulate_journey` names it in `bounds_reached` with the record so far. One business event starts at most 100 runs, and a parallel split past a run's token bound fails with `TOKEN_LIMIT_EXCEEDED` (specification 19.11 and 13.1).
 - **A join that waits forever** after an exclusive choice fails with `JOIN_DEADLOCK`. Use `join: all` only after a parallel split.
+
+## Writing for readers
+
+The reader of a report, a film or a pitch was not in the conversation. Every title, headline, label and sentence stands on its own: it names who or what it is about, what happened, and what a number counts.
+
+- Write "6 of 8 members completed the journey “Workplace Pension Savings”", not "Six of eight reached the end".
+- Write "The nine stages of the journey, and how far each of the eight members got", not "Nine stages, eight members".
+- Read each title alone, out of its page. If it does not say who, what and of which journey, rewrite it, even if it gets longer. This holds in every language, and for the names and descriptions you give to stages, activities, goals and touchpoints.
 
 ## Reference files
 
